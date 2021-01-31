@@ -1,0 +1,89 @@
+$bg-image: url(~Assets/images/header_bg.jpg);
+
+$color-black: #000;
+$color-white: #fff;
+$btn-alpha: .4;
+$btn-alpha-hover: .4;
+
+.parallax {
+    position: relative;
+    overflow: hidden;
+    clip-path: inset(0 0 0 0);
+
+    &__inside {
+        width: 100%;
+        width: -webkit-fill-available;
+        height: 1333px;
+        background-image: $bg-image;
+        background-size: cover;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -9999;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+}
+.contentWrapper {
+    background-color: change_color($color-black, $alpha: .4);
+    display: inline-block;
+    width: 100%;
+}
+.content {
+    color: $color-white;
+    padding-top: 130px;
+
+    &__title {
+        font-weight: 600;
+    }
+    &__description {
+        font-size: 2rem;
+        font-weight: 300;
+    }
+}
+
+.buttons {
+    margin-top: 90px;
+    margin-bottom: 50px;
+
+    %buttons-common {
+        color: $color-white;
+        font-size: 1.18rem;
+        text-transform: uppercase;
+        transition: all 1s;
+        font-weight: 500;
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+
+    .btnRequest {
+        @extend %buttons-common;
+
+        background: change_color($color-white, $alpha: .29);
+        border: 2px solid #fff;
+        border-radius: 3px;
+        padding: 10px 30px 10px 30px;
+
+        &:hover {
+            background-color: #9494948c;
+            color: $color-white;
+            border-color: #ffffff4a;
+        }
+    }
+    .btnExplore {
+        @extend %buttons-common;
+
+        margin-left: 20px;
+        background: transparent;
+
+        &:hover {
+            color: #d4d4d4;
+        }
+    }
+    .btnExplore__icon {
+        margin-left: 5px;
+        padding-left: 3px;
+    }
+}
