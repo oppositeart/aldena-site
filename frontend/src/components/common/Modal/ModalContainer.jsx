@@ -4,9 +4,11 @@ import {connect} from "react-redux";
 import modalActionCreators from "../../../store/actionCreators/modalActionCreators";
 
 const ModalContainer = ({isOpen, closeModal}) => {
-    const closeClickHandler = () => {
-        debugger;
-        closeModal();
+    const closeClickHandler = (e) => {
+        // Prevent multiply event triggering cause bubbling
+        if (e.currentTarget === e.target) {
+            closeModal();
+        }
     }
     return (
         <Modal isOpen={isOpen} closeClickHandler={closeClickHandler} />

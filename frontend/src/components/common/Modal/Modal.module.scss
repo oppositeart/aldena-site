@@ -1,49 +1,50 @@
-.modal__overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.micromodal {
+    &__overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    &__container {
+        background-color: #fff;
+        padding: 30px;
+        max-width: 500px;
+        max-height: 100vh;
+        border-radius: 4px;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
 }
-
-.modal__container {
-    background-color: #fff;
-    padding: 30px;
-    max-width: 500px;
-    max-height: 100vh;
-    border-radius: 4px;
-    overflow-y: auto;
-    box-sizing: border-box;
-}
-
-.modal__header {
+.header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
 
-.modal__title {
-    margin: 0;
+    &__title {
+        margin: 0;
+    }
 }
-
-.modal__close {
+.closeBtn {
     background: transparent;
     border: 0;
     outline: 0px !important;
+
+    &:before {
+        content: "\2715";
+    }
 }
 
-.modal__header .modal__close:before { content: "\2715"; }
-
-.modal__content {
+.content {
     margin-top: 2rem;
     line-height: 1.5;
 }
 
-.modal__form {
+.form {
     display: flex;
     flex-direction: column;
 }
@@ -61,7 +62,7 @@
     display: none;
 }
 
-.modal__description {
+.formInputs__title {
     padding-bottom: 1.3rem;
 }
 
@@ -191,7 +192,7 @@
         }
     }
 
-    .modal__container, .modal__overlay {
+    &__container, &__overlay {
         will-change: transform;
     }
 }
