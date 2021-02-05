@@ -1,9 +1,16 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+// Media break points
+@use "~Assets/scss/customMediaBreakpoints" as breakpoints;
+
+$clr-white: colors.$white;
+$clr-black: colors.$black;
+
 $bg-image: url(~Assets/images/header_bg.jpg);
 
-$color-black: #000;
-$color-white: #fff;
-$btn-alpha: .4;
-$btn-alpha-hover: .4;
+$btn-alpha: .29;
+$btn-alpha-hover: .17;
+$btn-transition-time: 0.8s;
 
 .parallax {
     position: relative;
@@ -25,13 +32,17 @@ $btn-alpha-hover: .4;
     }
 }
 .contentWrapper {
-    background-color: change_color($color-black, $alpha: .4);
+    background-color: change_color($clr-black, $alpha: .4);
     display: inline-block;
     width: 100%;
 }
 .content {
-    color: $color-white;
+    color: $clr-white;
     padding-top: 130px;
+
+    @media (max-width: breakpoints.$md){
+        text-align: center;
+    }
 
     &__title {
         font-weight: 600;
@@ -47,10 +58,10 @@ $btn-alpha-hover: .4;
     margin-bottom: 50px;
 
     %buttons-common {
-        color: $color-white;
+        color: $clr-white;
         font-size: 1.18rem;
         text-transform: uppercase;
-        transition: all 1s;
+        transition: all $btn-transition-time;
         font-weight: 500;
 
         &:focus {
@@ -61,15 +72,15 @@ $btn-alpha-hover: .4;
     .btnRequest {
         @extend %buttons-common;
 
-        background: change_color($color-white, $alpha: .29);
-        border: 2px solid #fff;
+        background: change_color($clr-white, $alpha: $btn-alpha);
+        border: 2px solid $clr-white;
         border-radius: 3px;
         padding: 10px 30px 10px 30px;
 
         &:hover {
-            background-color: #9494948c;
-            color: $color-white;
-            border-color: #ffffff4a;
+            background-color: change_color($clr-white, $alpha: $btn-alpha-hover);
+            color: $clr-white;
+            border-color: change_color($clr-white, $alpha: $btn-alpha);
         }
     }
     .btnExplore {
@@ -79,7 +90,7 @@ $btn-alpha-hover: .4;
         background: transparent;
 
         &:hover {
-            color: #d4d4d4;
+            color: scale_color($clr-white, $lightness:-15%);
         }
     }
     .btnExplore__icon {

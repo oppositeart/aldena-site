@@ -1,0 +1,25 @@
+.content {
+    padding: 90px 0 50px 0;
+    text-align: center;
+
+    &__title {
+        position: relative;
+
+        &:after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            width: 60px;
+            height: 1px;
+            background-color: #d68282;
+            left: 50%;
+            margin-left: -30px;
+        }
+    }
+    &__description {
+        margin-top: 45px;
+        font-size: 1.125rem;
+        line-height: 28px;
+        font-weight: 300;
+    }
+}

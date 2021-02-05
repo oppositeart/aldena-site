@@ -1,10 +1,10 @@
 // Styles
 import s from './Header.module.scss';
 
-import React from 'react';
-import logo from 'Assets/images/logo_white.png';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faAngleDown } from '@fortawesome/free-solid-svg-icons';
+import React from "react";
+import logo from "Assets/images/logo_white.png";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 
 class Header extends React.Component {
     constructor(props){
@@ -14,11 +14,11 @@ class Header extends React.Component {
     }
     componentDidMount() {
         this.fillScreenHeight();
-        window.addEventListener('resize', this.onResize);
+        window.addEventListener("resize", this.onResize);
     }
 
     componentWillUnmount() {
-        window.removeEventListener('resize', this.onResize);
+        window.removeEventListener("resize", this.onResize);
     }
 
     onResize() {
@@ -51,7 +51,7 @@ class Header extends React.Component {
                             </div>
                         </div>
                         <div className="row">
-                            <div className="col-md-8 col-sm-8">
+                            <div className="col- col-md-8">
                                 {/*Content*/}
                                 <div className={s.content}>
                                     <h1 className={s.content__title}>Aldena</h1>
@@ -65,7 +65,7 @@ class Header extends React.Component {
                                     </div>
                                 </div>
                             </div>
-                            <div className="col-md-3 col-md-offset-1 col-sm-4">
+                            <div className="col- offset-md-1 col-md-4">
                                 <div className="home-iphone">
 
                                 </div>

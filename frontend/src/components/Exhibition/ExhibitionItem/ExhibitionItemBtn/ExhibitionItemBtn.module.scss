@@ -1,0 +1,48 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+
+$clr-white: colors.$white;
+$clr-gray: colors.$gray-dark;
+$clr-green: colors.$green;
+
+%btn-common {
+    width: 45%;
+    padding: 10px 25px;
+    border-radius: 3px;
+    font-size: 0.87rem;
+    color: $clr-white;
+    text-transform: uppercase;
+    transition: all 0.5s;
+    outline: 0px;
+    box-shadow: none;
+}
+
+.btn {
+    &.gray {
+        @extend %btn-common;
+
+        background-color:$clr-gray;
+
+        &:hover {
+            color: $clr-white;
+            background-color: scale_color($clr-gray, $lightness: -22%);
+        }
+        &:active, &:focus, &:visited {
+            @extend %btn-common;
+        }
+    }
+    &.green {
+        @extend %btn-common;
+
+        background-color: $clr-green;
+        float: right;
+
+        &:hover {
+            color: $clr-white;
+            background-color: scale_color($clr-green, $saturation: +17%, $lightness: -11%);
+        }
+        &:active, &:focus, &:visited {
+            @extend %btn-common;
+        }
+    }
+}

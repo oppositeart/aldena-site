@@ -1,0 +1,50 @@
+// Template colors variables
+@use "~Assets/scss/templateColors" as colors;
+
+$clr-white: colors.$white;
+$clr-red: colors.$red;
+$clr-gray: colors.$gray;
+
+.item {
+    padding: 40px 8px;
+    position: relative;
+}
+.discount {
+    padding: 3px 10px;
+    background: $clr-red;
+    color: $clr-white;
+    position: absolute;
+    top: 55px;
+    left: -5px;
+}
+.title {
+    font-size: 1.56rem;
+    border-bottom: 1px solid $clr-red;
+    margin-top: 1rem;
+}
+.price {
+    padding: 10px 0;
+    font-weight: 500;
+
+    &__old {
+        color: $clr-gray;
+        font-size: 1.2rem;
+        position: relative;
+        display: inline-block;
+    }
+    &__new {
+        font-size: 1.92rem;
+        color: $clr-red;
+    }
+    &__currency {
+        font-size: 0.7em;
+    }
+    &__line {
+        width: 105%;
+        height: 0.05em;
+        background: $clr-gray;
+        position: absolute;
+        top: 0.8em;
+        left: -2.5%;
+    }
+}
