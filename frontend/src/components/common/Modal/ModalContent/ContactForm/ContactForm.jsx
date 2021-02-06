@@ -1,9 +1,12 @@
-import React from "react";
 import s from "./ContactForm.module.scss";
+import React from "react";
+import withStyleGreenBtn from "../../../../../hoc/withStyleGreenBtn/withStyleGreenBtn";
+
+const StyledGreenBtn = withStyleGreenBtn('button');
 
 const ContactForm = ({closeClickHandler}) => {
     return (
-        <div>
+        <div className={s.content}>
             <p className={s.description}>
                 Оставьте заявку и наш менеджер свяжется с Вами для уточнения деталей заказа.
             </p>
@@ -12,10 +15,10 @@ const ContactForm = ({closeClickHandler}) => {
             <input className={s.input} type="tel" id="order-phone"
                    placeholder="Номер телефона*" maxLength="17"
                    data-validation-failed="Введите номер телефона*" />
-            <button className={s.btnNext}>Продолжить</button>
-            <button className={s.btn} onClick={closeClickHandler}
-                    aria-label="Close this dialog window">Отмена
-            </button>
+            <StyledGreenBtn>Продолжить</StyledGreenBtn>
+            <StyledGreenBtn className={s.btnTransp} onClick={closeClickHandler}
+                    aria-label="Закрыть диалоговое окно">Отмена
+            </StyledGreenBtn>
         </div>
     );
 }

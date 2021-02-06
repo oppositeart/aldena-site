@@ -1,0 +1,23 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+
+$clr-white: colors.$white;
+$clr-green: colors.$green;
+
+.btn {
+    &, &:active, &:focus, &:visited {
+        padding: 15px 35px;
+        background: $clr-green;
+        border: none;
+        color: $clr-white;
+        font-size: .875rem;
+        border-radius: .22em;
+        text-transform: uppercase;
+        transition: all .5s;
+        outline: none;
+        box-shadow: none;
+    }
+    &:hover, &:focus {
+        background-color: scale_color($clr-green, $saturation: +17%, $lightness: -11%);
+    }
+}

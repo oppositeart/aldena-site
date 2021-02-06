@@ -1,7 +1,8 @@
-// Styles
 import s from "./InfoMsg.module.scss";
-
 import React from "react";
+import withStyleGreenBtn from "../../../../../hoc/withStyleGreenBtn/withStyleGreenBtn";
+
+const StyledGreenBtn = withStyleGreenBtn('button');
 
 const InfoMsgWrapper = ({closeClickHandler, children}) => {
     return (
@@ -9,8 +10,8 @@ const InfoMsgWrapper = ({closeClickHandler, children}) => {
             <div className={s.description}>
                 {children}
             </div>
-            <button className={s.btn} onClick={closeClickHandler}>Вернуться к сайту
-            </button>
+            <StyledGreenBtn className={s.btn} onClick={closeClickHandler}>Вернуться к сайту
+            </StyledGreenBtn>
         </div>
     );
 }
