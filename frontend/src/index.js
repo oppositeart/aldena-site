@@ -1,6 +1,6 @@
 // Styles
 import './assets/scss/overwriteBootstrap.scss';
-import './assets/scss/fonts.scss';
+import './assets/scss/main.scss';
 
 import React from 'react';
 import ReactDOM from 'react-dom';

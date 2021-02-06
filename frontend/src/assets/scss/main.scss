@@ -1,0 +1,8 @@
+// Import fonts
+@use "Assets/scss/fonts";
+
+p {
+    font-size: 1.125rem;
+    line-height: 1.56;
+    font-weight: 300;
+}
