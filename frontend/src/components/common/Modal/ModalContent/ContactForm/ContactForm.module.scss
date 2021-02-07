@@ -29,6 +29,12 @@ $clr-black-font: colors.$black-9;
         box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.075) inset;
     }
 }
+.inputError {
+    @extend .input;
+
+    border-color: #bd0e0e;
+    box-shadow: 0 0 3px 1px #bd0e0e;
+}
 .content {
     .btnTransp {
         &, &:hover, &:active, &:focus, &:visited {

@@ -20,4 +20,7 @@ $clr-green: colors.$green;
     &:hover, &:focus {
         background-color: scale_color($clr-green, $saturation: +17%, $lightness: -11%);
     }
+    &:disabled {
+        background-color: scale_color($clr-green, $saturation: -15%, $lightness: 30%);
+    }
 }
