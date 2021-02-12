@@ -14,7 +14,7 @@ const openModal = (state) => {
         isOpen: true
     }
 }
-const closeModal = (state) => {
+const closeModal = () => {
     return initialState
 }
 const nextModalStage = (state) => {
