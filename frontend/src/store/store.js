@@ -1,7 +1,7 @@
 import {combineReducers, createStore, compose, applyMiddleware} from "redux";
 import modalReducer from "./reducers/modalReducer";
 import createSagaMiddleware from "redux-saga";
-import {watchSendForm} from "./sagas/sendFormSaga";
+import sendFormSaga from "./sagas/sendFormSaga";
 
 const reducers = combineReducers({
     modalReducer
@@ -10,6 +10,6 @@ const reducers = combineReducers({
 const sagaMiddleware = createSagaMiddleware();
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 const store = createStore(reducers, composeEnhancers(applyMiddleware(sagaMiddleware)));
-sagaMiddleware.run(watchSendForm);
+sagaMiddleware.run(sendFormSaga);
 
 export default store;

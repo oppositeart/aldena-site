@@ -33,5 +33,6 @@ const sendModalSuccess = (state) => {
 export default createReducer(initialState, {
     [MODAL_ACTIONS.OPEN_MODAL]: openModal,
     [MODAL_ACTIONS.CLOSE_MODAL]: closeModal,
-    [MODAL_ACTIONS.NEXT_MODAL_STAGE]: nextModalStage
+    [MODAL_ACTIONS.NEXT_MODAL_STAGE]: nextModalStage,
+    [MODAL_ACTIONS.SEND_MODAL_SUCCESS]: sendModalSuccess
 });
