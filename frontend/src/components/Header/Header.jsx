@@ -27,7 +27,8 @@ class Header extends React.Component {
 
     // Made height of the component to fit window height
     fillScreenHeight() {
-        const padding = (window.innerHeight - this.containerRef.current.getBoundingClientRect().height) / 2 + 'px';
+        let padding = (window.innerHeight - this.containerRef.current.getBoundingClientRect().height) / 2;
+        padding = padding > 0 ? padding + 'px' : 0;
         this.containerRef.current.style.marginTop = padding;
         this.containerRef.current.style.marginBottom = padding;
     }
