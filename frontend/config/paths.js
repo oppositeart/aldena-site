@@ -18,7 +18,7 @@ const resolveApp = relativePath => path.resolve(appDirectory, relativePath);
 const publicUrlOrPath = getPublicUrlOrPath(
   process.env.NODE_ENV === 'development',
   require(resolveApp('package.json')).homepage,
-  process.env.NODE_ENV === 'development'? process.env.PUBLIC_URL : 'build'
+  process.env.PUBLIC_URL
 );
 
 const moduleFileExtensions = [
