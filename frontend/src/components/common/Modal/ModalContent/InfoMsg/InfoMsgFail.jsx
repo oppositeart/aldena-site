@@ -3,9 +3,9 @@ import React from "react";
 import {faWrench} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 
-const InfoMsgFail = ({closeClickHandler}) => {
+const InfoMsgFail = (props) => {
     return (
-        <InfoMsgWrapper closeClickHandler={closeClickHandler}>
+        <InfoMsgWrapper {...props}>
             <p>
                 <FontAwesomeIcon icon={faWrench} size="sm" /> Ошибка соединения с сервером...
             </p>

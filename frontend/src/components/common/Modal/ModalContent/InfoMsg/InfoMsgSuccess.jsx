@@ -3,9 +3,9 @@ import React from "react";
 import {faCheck} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 
-const InfoMsgSuccess = ({closeClickHandler}) => {
+const InfoMsgSuccess = (props) => {
     return (
-        <InfoMsgWrapper closeClickHandler={closeClickHandler}>
+        <InfoMsgWrapper {...props}>
             <p>
                 <FontAwesomeIcon icon={faCheck} size="sm" /> Спасибо, Ваш заказ оформлен!
             </p>
