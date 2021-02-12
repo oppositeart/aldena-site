@@ -41,15 +41,6 @@
     }
 }
 
-.modal__input.failed {
-    border-color: #bd0e0e;
-    box-shadow: 0 0 3px 1px #bd0e0e;
-}
-.modal__input.failed::placeholder {
-    color: #bd0e0e;
-}
-
-
 
 /**************************\
   Demo Animation Style
@@ -81,23 +72,19 @@
         display: block;
     }
     &[aria-hidden="false"] {
-        .modal__overlay {
+        .micromodal__overlay {
             animation: mmfadeIn .3s cubic-bezier(0.0, 0.0, 0.2, 1);
         }
-        .modal__container {
+        .micromodal__container {
             animation: mmslideIn .3s cubic-bezier(0, 0, .2, 1);
         }
     }
     &[aria-hidden="true"] {
-        .modal__overlay {
+        .micromodal__overlay {
             animation: mmfadeOut .3s cubic-bezier(0.0, 0.0, 0.2, 1);
         }
-        .modal__container {
+        .micromodal__container {
             animation: mmslideOut .3s cubic-bezier(0, 0, .2, 1)
         }
-    }
-
-    &__container, &__overlay {
-        will-change: transform;
     }
 }

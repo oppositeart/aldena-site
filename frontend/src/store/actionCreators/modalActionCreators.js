@@ -6,10 +6,23 @@ const openModal = () => ({
 const closeModal = () => ({
     type: MODAL_ACTIONS.CLOSE_MODAL
 })
+const sendModal = (payload) => ({
+    type: MODAL_ACTIONS.SEND_MODAL,
+    payload
+})
+const sendModalSuccess = () => ({
+    type: MODAL_ACTIONS.SEND_MODAL_SUCCESS
+});
+const nextModalStage = () => ({
+    type: MODAL_ACTIONS.NEXT_MODAL_STAGE
+})
 
 const modalActionCreators = {
     openModal,
-    closeModal
+    closeModal,
+    sendModal,
+    sendModalSuccess,
+    nextModalStage
 }
 
 export default modalActionCreators;

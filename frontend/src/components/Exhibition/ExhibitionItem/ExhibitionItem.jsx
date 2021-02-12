@@ -13,9 +13,6 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
         setBtnSizeState(!btnSizeState);
     }
 
-    const btnOrderClickHandler = () => {
-
-    }
     const EnhancedComponent = withModal(ExhibitionItemBtn);
     return (
         <div className={s.item}>
@@ -41,8 +38,7 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
                 </div>
             </div>
             <div className="sale_item__btn__container">
-                {/*<ExhibitionItemBtn textDefault={btnSizeState ? "Размеры" : "Фото"} clickHandler={btnSizeClickHandler} color={BTN_COLOR_GRAY} />*/}
-                {/*<ExhibitionItemBtn textDefault={"Заказать"} clickHandler={btnOrderClickHandler} color={BTN_COLOR_GREEN} />*/}
+                <ExhibitionItemBtn textDefault={btnSizeState ? "Размеры" : "Фото"} clickHandler={btnSizeClickHandler} color={BTN_COLOR_GRAY} />
                 <EnhancedComponent textDefault={"Заказать"} color={BTN_COLOR_GREEN} />
             </div>
         </div>

@@ -6,13 +6,6 @@ import formatStringByPattern from "format-string-by-pattern";
 
 const StyledGreenBtn = withStyleGreenBtn('button');
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
-
-const onSubmit = async values => {
-    await sleep(300)
-    window.alert(JSON.stringify(values, 0, 2))
-}
-
 const formatPhonePattern = (anyString) => {
     let onlyNumbers = anyString.replace(/[^\d]/g, '');
 
@@ -37,10 +30,10 @@ const formatOnlyLetters = (anyString) => (
 const validateRequired = (value) => (value ? undefined : 'Заполните поле');
 const validatePhone = (value) => (value && value.length === 17 ? undefined : 'Заполните поле');
 
-const ContactForm = ({closeClickHandler}) => {
+const ContactForm = ({handleClose, handleSendForm}) => {
     return (
         <Form
-            onSubmit={onSubmit}
+            onSubmit={handleSendForm}
             render={({handleSubmit, form, submitting, pristine}) => (
                 <form className={s.content} onSubmit={handleSubmit}>
                     <p className={s.description}>
@@ -83,7 +76,7 @@ const ContactForm = ({closeClickHandler}) => {
                                     className={s.btnTransp}
                                     onClick={e => {
                                         form.reset();
-                                        closeClickHandler(e);
+                                        handleClose(e);
                                     }}
                                     aria-label="Закрыть диалоговое окно">Отмена
                     </StyledGreenBtn>

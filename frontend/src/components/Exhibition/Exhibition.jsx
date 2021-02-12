@@ -1,9 +1,5 @@
-// Styles
-import s from "./Exhibition.module.scss";
-
 import React from 'react';
 import SectionHeader from "../SectionHeader/SectionHeader";
-import ExhibitionItem from "./ExhibitionItem/ExhibitionItem";
 import ExhibitionItemList from "./ExhibitionItemList/ExhibitionItemList";
 
 const headerTitle = "Распродажа экспозиции";

@@ -79,7 +79,7 @@ class ContactController extends Controller
 			'text' => ''
 			];
 
-			if ($phone != 'Subscribe') 
+			if ($phone != 'Subscribe')
 			{
 				$data['text'] =
 				'<b>Заявка</b>'."\n".

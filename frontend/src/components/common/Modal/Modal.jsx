@@ -13,7 +13,7 @@ const usePrevious = value => {
     return ref.current;
 }
 
-const Modal = ({isOpen, closeClickHandler}) => {
+const Modal = ({isOpen, stage, isSuccess, handleClose, handleSendForm}) => {
     const showModal = () => {
         MicroModal.show("modal-sale", {
             openClass: s.open
@@ -38,15 +38,15 @@ const Modal = ({isOpen, closeClickHandler}) => {
 
     return (
         <div className={s.micromodal} id="modal-sale" aria-hidden="true">
-            <div className={s.micromodal__overlay} tabIndex="-1" onClick={closeClickHandler}>
+            <div className={s.micromodal__overlay} tabIndex="-1" onClick={handleClose}>
                 <div className={s.micromodal__container} role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
                     <header className={s.header}>
                         <h2 className={s.header__title} id="modal-1-title">
                             Оформление заявки
                         </h2>
-                        <button className={s.closeBtn} aria-label="Close modal" onClick={closeClickHandler}></button>
+                        <button className={s.closeBtn} aria-label="Close modal" onClick={handleClose}></button>
                     </header>
-                    <ModalContent closeClickHandler={closeClickHandler} />
+                    <ModalContent stage={stage} isSuccess={isSuccess} handleClose={handleClose} handleSendForm={handleSendForm} />
                 </div>
             </div>
         </div>
