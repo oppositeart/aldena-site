@@ -30,11 +30,11 @@ const formatOnlyLetters = (anyString) => (
 const validateRequired = (value) => (value ? undefined : 'Заполните поле');
 const validatePhone = (value) => (value && value.length === 17 ? undefined : 'Заполните поле');
 
-const ContactForm = ({handleClose, handleSendForm}) => {
+const ContactForm = ({isPending, handleClose, handleSendForm}) => {
     return (
         <Form
             onSubmit={handleSendForm}
-            render={({handleSubmit, form, submitting, pristine}) => (
+            render={({handleSubmit, form, isPending}) => (
                 <form className={s.content} onSubmit={handleSubmit}>
                     <p className={s.description}>
                         Оставьте заявку и наш менеджер свяжется с Вами для уточнения деталей заказа.
@@ -71,12 +71,12 @@ const ContactForm = ({handleClose, handleSendForm}) => {
                             );
                         }}
                     </Field>
-                    <StyledGreenBtn type="submit" disabled={submitting}>Продолжить</StyledGreenBtn>
+                    <StyledGreenBtn type="submit" disabled={isPending}>Продолжить</StyledGreenBtn>
                     <StyledGreenBtn type="button"
                                     className={s.btnTransp}
                                     onClick={e => {
-                                        form.reset();
                                         handleClose(e);
+                                        form.restart();
                                     }}
                                     aria-label="Закрыть диалоговое окно">Отмена
                     </StyledGreenBtn>

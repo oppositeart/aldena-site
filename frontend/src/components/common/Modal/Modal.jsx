@@ -13,10 +13,14 @@ const usePrevious = value => {
     return ref.current;
 }
 
-const Modal = ({isOpen, stage, isSuccess, handleClose, handleSendForm}) => {
+const Modal = (props) => {
+    const {isOpen, handleClose, handleAfterCloseAnim, ...passThroughProps} = props;
+
+    // Use miromodal API
     const showModal = () => {
         MicroModal.show("modal-sale", {
-            openClass: s.open
+            openClass: s.open,
+            awaitCloseAnimation: true,
         });
     }
     const closeModal = () => {
@@ -37,8 +41,9 @@ const Modal = ({isOpen, stage, isSuccess, handleClose, handleSendForm}) => {
     }, [isOpen]);
 
     return (
+        // Added onAnimationEnd event handler when window start to closing to prevent changes of window stage before it completely disappear
         <div className={s.micromodal} id="modal-sale" aria-hidden="true">
-            <div className={s.micromodal__overlay} tabIndex="-1" onClick={handleClose}>
+            <div className={s.micromodal__overlay} tabIndex="-1" onClick={handleClose} {...(!isOpen && {onAnimationEnd: handleAfterCloseAnim})}>
                 <div className={s.micromodal__container} role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
                     <header className={s.header}>
                         <h2 className={s.header__title} id="modal-1-title">
@@ -46,7 +51,7 @@ const Modal = ({isOpen, stage, isSuccess, handleClose, handleSendForm}) => {
                         </h2>
                         <button className={s.closeBtn} aria-label="Close modal" onClick={handleClose}></button>
                     </header>
-                    <ModalContent stage={stage} isSuccess={isSuccess} handleClose={handleClose} handleSendForm={handleSendForm} />
+                    <ModalContent handleClose={handleClose} {...passThroughProps} />
                 </div>
             </div>
         </div>

@@ -3,11 +3,18 @@ import Modal from "./Modal";
 import {connect} from "react-redux";
 import modalActionCreators from "../../../store/actionCreators/modalActionCreators";
 
-const ModalContainer = ({isOpen, stage, isSuccess, closeModal, sendModal}) => {
-    const closeHandler = (e) => {
+const ModalContainer = (props) => {
+    const {closeModal, afterCloseAnimModal, sendModal, ...passThroughProps} = props;
+    const handleClose = (e) => {
         // Prevent multiply event triggering cause bubbling
         if (e.currentTarget === e.target) {
             closeModal();
+        }
+    }
+    const handleAfterCloseAnim = (e) => {
+        // Prevent multiply event triggering cause bubbling
+        if (e.currentTarget === e.target) {
+            afterCloseAnimModal();
         }
     }
     const handleSendForm = (values) => {
@@ -15,20 +22,22 @@ const ModalContainer = ({isOpen, stage, isSuccess, closeModal, sendModal}) => {
     }
 
     return (
-        <Modal isOpen={isOpen} stage={stage} isSuccess={isSuccess} handleClose={closeHandler} handleSendForm={handleSendForm} />
+        <Modal handleClose={handleClose} handleAfterCloseAnim={handleAfterCloseAnim} handleSendForm={handleSendForm} {...passThroughProps} />
     );
 }
 
 const mapStateToProps = state => ({
     isOpen: state.modalReducer.isOpen,
     stage: state.modalReducer.stage,
-    isSuccess: state.modalReducer.isSuccess
+    isSuccess: state.modalReducer.isSuccess,
+    isPending: state.modalReducer.isPending
 })
 
 export default connect(
     mapStateToProps,
     {
         closeModal: modalActionCreators.closeModal,
+        afterCloseAnimModal: modalActionCreators.afterCloseAnimModal,
         sendModal: modalActionCreators.sendModal
     }
 )(ModalContainer);
