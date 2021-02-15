@@ -8,9 +8,11 @@ const headerDescription = "Купить мебель с экспозиции —
     "Тогда, ждем Вас в гости по адресу г. Харьков, улица Героев Труда 7, ТРЦ «Караван», 2 этаж, магазин-выставка\t «Aldena». " +
     "Закажите понравившуюся мебель уже сегодня!";
 
-function Exhibition() {
+const Exhibition = () => {
+    const sectionId = "sale";
+
     return (
-        <section className="sale" id="rasprodaja">
+        <section className="sale" id={sectionId}>
             <div className="container">
                 <div className="row">
                     <div className="col-md-10 offset-md-1">

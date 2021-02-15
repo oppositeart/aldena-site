@@ -1,7 +1,7 @@
 // Colors variables
 @use "~Assets/scss/templateColors" as colors;
 
-$body-bg: #f1f1f1;
+$body-bg: colors.$black-1;
 $body-color: colors.$black-9;
 
 $font-family-sans-serif: "Open Sans", "Segoe UI", Roboto, Arial, sans-serif;
