@@ -18,17 +18,17 @@ const About = (props) => {
         <section className="about page" id="ABOUT">
             <div className="container">
                 <div className="row">
-                    <div className="col-md-10 offset-md-1">
+                    <div className="col-lg-10 offset-lg-1">
                         <SectionHeader title={headerTitle} description={headerDescription} />
                     </div>
                 </div>
                 <div className={`row ${s.contentWrapper}`}>
-                    <div className="col-md-8">
+                    <div className="col-lg-8">
                         <div className={s.parallax}>
                             <div className={s.parallax__inside}></div>
                         </div>
                     </div>
-                    <div className="col-md-4">
+                    <div className="col-lg-4">
                         <div className="wow fadeInRight" data-wow-duration="1s">
                             <div className={s.contentHeader}>
                                 <h2 className={s.contentHeader__title}>Почему мы Вам <br /> подходим</h2>
@@ -36,10 +36,16 @@ const About = (props) => {
                                     позволяет нам контролировать качество продукции на каждом этапе.</p>
                             </div>
                             <div className="inner_about_desc">
-                                <FeatureBlock faIcon={faAward} title={"Гарантия качества"} description={"Мы гарантируем качество своей продукции! Гарантия дейстувет в течении года\n" +
+                                <FeatureBlock faIcon={faAward}
+                                              title={"Гарантия качества"}
+                                              description={"Мы гарантируем качество своей продукции! Гарантия дейстувет в течении года\n" +
                                 " после сдачи мебели."} />
-                                <FeatureBlock faIcon={faStopwatch} title={"Скорость изготовления"} description={"От 3-х недель до 1.5 месяца."} />
-                                <FeatureBlock faIcon={faBusinessTime} title={"16 лет на рынке"} description={"За многие годы был отлажен цикл работы производства."} />
+                                <FeatureBlock faIcon={faStopwatch}
+                                              title={"Скорость изготовления"}
+                                              description={"От 3-х недель до 1.5 месяца."} />
+                                <FeatureBlock faIcon={faBusinessTime}
+                                              title={"16 лет на рынке"}
+                                              description={"За многие годы был отлажен цикл работы производства."} />
                             </div>
                         </div>
                     </div>
