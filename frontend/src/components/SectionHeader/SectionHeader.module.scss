@@ -1,3 +1,8 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+
+$clr-red-faded: colors.$red-faded;
+
 .content {
     padding: 90px 0 50px 0;
     text-align: center;
@@ -11,7 +16,7 @@
             bottom: -20px;
             width: 60px;
             height: 1px;
-            background-color: #d68282;
+            background-color: $clr-red-faded;
             left: 50%;
             margin-left: -30px;
         }

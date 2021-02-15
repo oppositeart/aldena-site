@@ -7,7 +7,7 @@ function SectionHeader({title, description}) {
     return (
         <div className={s.content}>
             <h2 className={s.content__title}>{title}</h2>
-            <p className={s.content__description}>{description}</p>
+            {description && <p className={s.content__description}>{description}</p>}
         </div>
     );
 }
