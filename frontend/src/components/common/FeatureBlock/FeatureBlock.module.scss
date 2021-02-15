@@ -7,6 +7,11 @@ $clr-black: colors.$black-8;
     padding-left: 90px;
     padding-bottom: 4px;
     position: relative;
+
+    &.right {
+        padding-left: inherit;
+        padding-right: 90px;
+    }
 }
 .icon {
     width: 90px;
@@ -16,10 +21,14 @@ $clr-black: colors.$black-8;
     position: absolute;
     top: 0;
     left: 0;
+
+    &.right {
+        left: auto;
+        right: 10px;
+    }
 }
 .title {
     text-transform: uppercase;
-    font-size: 1.562rem;
     font-weight: 700;
     margin-top: 19px;
     margin-bottom: 21px;
