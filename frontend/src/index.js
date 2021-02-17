@@ -1,5 +1,4 @@
 // Styles
-import './assets/scss/overwriteBootstrap.scss';
 import './assets/scss/main.scss';
 
 import React from 'react';
