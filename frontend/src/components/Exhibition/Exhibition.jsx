@@ -15,7 +15,7 @@ const Exhibition = () => {
         <section className="sale" id={sectionId}>
             <div className="container">
                 <div className="row">
-                    <div className="col-md-10 offset-md-1">
+                    <div className="col-lg-10 offset-lg-1">
                         <SectionHeader title={headerTitle} description={headerDescription} />
                     </div>
                 </div>

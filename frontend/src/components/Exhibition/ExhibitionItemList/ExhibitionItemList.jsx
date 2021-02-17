@@ -9,7 +9,7 @@ import ExhibitionItem from "../ExhibitionItem/ExhibitionItem";
 
 const ExhibitionItemList = () => {
     return (<>
-            <div className="col-md-4">
+            <div className="col-lg-4">
                 <ExhibitionItem title={"Кухня «Хай-тек»"} imgPhotoLrg={lrg_kitchen_gray}
                                 imgPhotoTmb={tmb_kitchen_gray} imgSizeLrg={lrg_kitchen_gray_sizes}
                                 imgSizeTmb={tmb_kitchen_gray_sizes} priceOld={"37\t 000"} priceNew={"31\t 999"}/>

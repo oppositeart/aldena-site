@@ -36,7 +36,7 @@ const Features = (props) => {
                             </div>
                         </div>
                     </div>
-                    <div className="col-lg-8 d-md-none d-lg-block">
+                    <div className="col-lg-8 d-none d-lg-block">
                         <div className={s.parallax}>
                             <div className={s.parallax__inside}></div>
                         </div>

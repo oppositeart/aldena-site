@@ -44,7 +44,7 @@ class Header extends React.Component {
                 <div className={s.contentWrapper}>
                     <div className="container" ref={this.containerRef}>
                         <div className="row">
-                            <div className="col-md-12">
+                            <div className="col-lg-12">
                                 {/*Logo*/}
                                 <div className="text-center">
                                     <img width="125" height="auto" src={logo} alt="" />
@@ -52,7 +52,7 @@ class Header extends React.Component {
                             </div>
                         </div>
                         <div className="row">
-                            <div className="col- col-md-8">
+                            <div className="col- col-lg-8">
                                 {/*Content*/}
                                 <div className={s.content}>
                                     <h1 className={s.content__title}>Aldena</h1>
@@ -66,7 +66,7 @@ class Header extends React.Component {
                                     </div>
                                 </div>
                             </div>
-                            <div className="col- offset-md-1 col-md-4">
+                            <div className="col- offset-lg-1 col-lg-4">
                                 <div className="home-iphone">
 
                                 </div>
