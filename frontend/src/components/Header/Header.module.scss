@@ -1,7 +1,9 @@
 // Colors variables
 @use "~Assets/scss/templateColors" as colors;
-// Media break points
-@use "~Assets/scss/customMediaBreakpoints" as breakpoints;
+// Bootstrap mixins
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/mixins";
 
 $clr-white: colors.$white;
 $clr-black: colors.$black;
@@ -39,10 +41,6 @@ $btn-transition-time: 0.8s;
 .content {
     color: $clr-white;
     padding-top: 130px;
-
-    @media (max-width: breakpoints.$md){
-        text-align: center;
-    }
 
     &__title {
         font-weight: 600;
@@ -96,5 +94,11 @@ $btn-transition-time: 0.8s;
     .btnExplore__icon {
         margin-left: 5px;
         padding-left: 3px;
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .content {
+        text-align: center;
     }
 }

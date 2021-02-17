@@ -1,5 +1,7 @@
 // Import fonts
-@use "Assets/scss/fonts";
+@use "fonts";
+
+@use "overwriteBootstrap";
 
 p {
     font-size: 1.125rem;

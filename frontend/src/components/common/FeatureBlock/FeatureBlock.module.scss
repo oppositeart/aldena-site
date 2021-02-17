@@ -1,5 +1,9 @@
 // Colors variables
-@use "Assets/scss/templateColors" as colors;
+@use "~Assets/scss/templateColors" as colors;
+// Bootstrap mixins
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/mixins";
 
 $clr-black: colors.$black-8;
 
@@ -7,11 +11,6 @@ $clr-black: colors.$black-8;
     padding-left: 90px;
     padding-bottom: 4px;
     position: relative;
-
-    &.right {
-        padding-left: inherit;
-        padding-right: 90px;
-    }
 }
 .icon {
     width: 90px;
@@ -21,11 +20,6 @@ $clr-black: colors.$black-8;
     position: absolute;
     top: 0;
     left: 0;
-
-    &.right {
-        left: auto;
-        right: 10px;
-    }
 }
 .title {
     text-transform: uppercase;
@@ -35,4 +29,20 @@ $clr-black: colors.$black-8;
 }
 .description {
     font-size: 1rem;
+}
+
+// Turn on icon alignment to right when displays bigger then "lg"
+@include media-breakpoint-up(lg) {
+    .content {
+        &.right {
+            padding-left: inherit;
+            padding-right: 90px;
+        }
+    }
+    .icon {
+        &.right {
+            left: auto;
+            right: 10px;
+        }
+    }
 }
