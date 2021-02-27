@@ -6,7 +6,7 @@ import MicroModal from "micromodal";
 import ModalContent from "./ModalContent/ModalContent";
 
 const usePrevious = value => {
-    const ref = useRef();
+    const ref = useRef(null);
     useEffect(() => {
         ref.current = value;
     });
@@ -31,7 +31,7 @@ const Modal = (props) => {
     const prevProps = usePrevious(isOpen);
 
     useEffect(() => {
-        if (prevProps !== undefined) {
+        if (prevProps !== null) {
             if (isOpen && prevProps !== isOpen) {
                 showModal();
             }

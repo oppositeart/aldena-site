@@ -1,0 +1,7 @@
+@value _padding: 10px;
+
+$padding: _padding;
+
+.image {
+    padding: 0 $padding;
+}

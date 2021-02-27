@@ -1,0 +1,26 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+
+$clr-red: colors.$red-dark;
+$clr-gray: colors.$black-5;
+$slider-height: 5px;
+$slider-radius: 5px;
+
+.container {
+    width: 50%;
+    height: $slider-height;
+    margin: 30px auto;
+    background: $clr-gray;
+    border-radius: $slider-radius;
+    position: relative;
+}
+.slider {
+    width: 100%;
+    height: $slider-height;
+    background: $clr-red;
+    border-radius: $slider-radius;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: left .5s ease-out;
+}
