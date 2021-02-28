@@ -9,7 +9,7 @@ const headerDescription = "Благодаря подбору качествен�
 
 const Portfolio = () => {
     return (
-        <section className="apps_screen page" id="PORTFOLIO">
+        <section id="portfolio">
             <div className="container">
                 <div className="row">
                     <div className="col-lg-10 offset-lg-1">
