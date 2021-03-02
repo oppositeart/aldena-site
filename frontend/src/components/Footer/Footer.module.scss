@@ -1,0 +1,16 @@
+.footer {
+    background-color: #1A1D22;
+    padding-bottom: 55px;
+    padding-top: 65px;
+}
+.footer p {
+    color: #8C8B8A;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.937rem;
+    line-height: 1.75rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
