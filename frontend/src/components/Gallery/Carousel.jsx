@@ -5,17 +5,17 @@ import s from "./Carousel.module.scss";
 
 import CarouselDots from "./CarouselDots";
 
-const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slideCount, images}, sliderRef) => {
+const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slideCount, imagesArr}, sliderRef) => {
     return (
         <CarouselProvider
             naturalSlideWidth={naturalSlideWidth}
             naturalSlideHeight={naturalSlideHeight}
-            totalSlides={images.length}
+            totalSlides={imagesArr.length}
             visibleSlides={slideCount}
         >
             <div ref={sliderRef}>
                 <Slider>
-                    {images.map((img, indx) => {
+                    {imagesArr.map((img, indx) => {
                         return (
                             <Slide key={indx} innerClassName={s.image} index={indx}>
                                 <Image src={img} />
