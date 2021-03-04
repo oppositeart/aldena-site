@@ -1,11 +1,27 @@
-import React from "react";
+import React, {useState} from "react";
 import {CarouselProvider, Slider, Slide, DotGroup, Image} from 'pure-react-carousel';
 import 'pure-react-carousel/dist/react-carousel.es.css';
 import s from "./Carousel.module.scss";
 
 import CarouselDots from "./CarouselDots";
 
-const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slideCount, imagesArr}, sliderRef) => {
+const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slideCount, imagesArr, handleImageClick}, sliderRef) => {
+    const [isMouseMove, setMouseMove] = useState(false);
+    const [isMouseDown, setMouseDown] = useState(false);
+
+    // Check if event was click without dragging. If true call handleImageClick
+    const handleMouseMove = () => {
+        setMouseMove(true);
+    }
+    const handleMouseDown = () => {
+        setMouseMove(false);
+        setMouseDown(true);
+    }
+    const handleMouseUp = () => {
+        setMouseDown(false);
+        !isMouseMove && handleImageClick();
+    }
+
     return (
         <CarouselProvider
             naturalSlideWidth={naturalSlideWidth}
@@ -18,7 +34,12 @@ const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slide
                     {imagesArr.map((img, indx) => {
                         return (
                             <Slide key={indx} innerClassName={s.image} index={indx}>
-                                <Image src={img} />
+                                <Image
+                                    src={img}
+                                    onMouseDown={handleMouseDown}
+                                    onMouseUp={handleMouseUp}
+                                    {...((isMouseDown &&!isMouseMove) && {onMouseMove: handleMouseMove})}
+                                />
                             </Slide>
                         );
                     })}
