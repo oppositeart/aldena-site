@@ -1,5 +1,5 @@
-// Template colors variables
-@use "~Assets/scss/templateColors" as colors;
+@use "Assets/scss/templateColors" as colors;
+@use "Assets/scss/buttons" as btn;
 
 $clr-white: colors.$white;
 $clr-red: colors.$red;
@@ -46,5 +46,22 @@ $clr-gray: colors.$black-6;
         position: absolute;
         top: 0.8em;
         left: -2.5%;
+    }
+}
+.btnSizes {
+    @include btn.gray;
+
+    &, &:active, &:focus, &:visited {
+        width: 45%;
+        padding: 10px 25px;
+    }
+}
+.btnOrder {
+    @include btn.green;
+
+    &, &:active, &:focus, &:visited {
+        width: 45%;
+        padding: 10px 25px;
+        float: right;
     }
 }

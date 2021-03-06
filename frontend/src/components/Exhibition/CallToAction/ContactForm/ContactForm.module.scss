@@ -1,4 +1,4 @@
-@use "Assets/scss/btns/btnGreen" as btnGreen;
+@use "Assets/scss/buttons" as btn;
 
 .input {
     display: block;
@@ -33,7 +33,7 @@
 }
 
 .btnSubmit {
-    @include btnGreen.btn;
+    @include btn.green;
 
     width: 100%;
 }

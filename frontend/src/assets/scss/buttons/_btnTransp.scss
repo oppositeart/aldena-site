@@ -1,0 +1,14 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+@use "btnCommon" as btnCommon;
+
+$-clr-bg: colors.$transparent;
+$-clr-txt: colors.$black-9;
+
+@mixin transp {
+    @include btnCommon.btn($-clr-bg, $-clr-txt);
+
+    &:hover, &:focus {
+        text-decoration: underline;
+    }
+}

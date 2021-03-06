@@ -1,0 +1,14 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+@use "btnCommon" as btnCommon;
+
+$-clr-bg: colors.$black-8;
+$-clr-txt: colors.$white;
+
+@mixin gray {
+    @include btnCommon.btn($-clr-bg, $-clr-txt);
+
+    &:hover, &:focus {
+        background-color: scale_color($-clr-bg, $lightness: -22%);
+    }
+}

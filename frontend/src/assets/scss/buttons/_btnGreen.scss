@@ -1,0 +1,10 @@
+// Colors variables
+@use "~Assets/scss/templateColors" as colors;
+@use "btnCommon" as btnCommon;
+
+$-clr-bg: colors.$green;
+$-clr-txt: colors.$white;
+
+@mixin green {
+    @include btnCommon.btn($-clr-bg, $-clr-txt);
+}

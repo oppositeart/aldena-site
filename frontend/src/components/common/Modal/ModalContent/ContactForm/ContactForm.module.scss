@@ -1,5 +1,6 @@
 // Colors variables
-@use "~Assets/scss/templateColors" as colors;
+@use "Assets/scss/templateColors" as colors;
+@use "Assets/scss/buttons" as btn;
 
 $clr-black-font: colors.$black-9;
 
@@ -39,15 +40,11 @@ $clr-black-font: colors.$black-9;
         color: #bd0e0e;
     }
 }
-.content {
-    .btnTransp {
-        &, &:hover, &:active, &:focus, &:visited {
-            margin-top: 1.2rem;
-            background-color: transparent;
-            color: $clr-black-font;
-        }
-        &:hover, &:focus {
-            text-decoration: underline;
-        }
-    }
+.btnSubmit {
+    @include btn.green;
+}
+.btnTransp {
+    @include btn.transp;
+
+    margin-top: 1.2rem;
 }

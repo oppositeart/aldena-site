@@ -1,11 +1,8 @@
 import s from "./ContactForm.module.scss";
 import React from "react";
-import withStyleGreenBtn from "../../../../../hoc/withStyleGreenBtn/withStyleGreenBtn";
 import {Field, Form} from "react-final-form";
 import {lengthSetup, required} from '../../../../../utils/validators/validators';
 import {formatWithOnlyLetters, formatWithPhonePattern} from '../../../../../utils/formatInputs/formatInputs';
-
-const StyledGreenBtn = withStyleGreenBtn('button');
 
 // Format inputs
 const formatPhonePattern = formatWithPhonePattern;
@@ -56,15 +53,15 @@ const ContactForm = ({isPending, handleClose, handleSendForm}) => {
                             );
                         }}
                     </Field>
-                    <StyledGreenBtn type="submit" disabled={isPending}>Продолжить</StyledGreenBtn>
-                    <StyledGreenBtn type="button"
+                    <button className={s.btnSubmit} type="submit" disabled={isPending}>Продолжить</button>
+                    <button type="button"
                                     className={s.btnTransp}
                                     onClick={e => {
                                         handleClose(e);
                                         form.restart();
                                     }}
                                     aria-label="Закрыть диалоговое окно">Отмена
-                    </StyledGreenBtn>
+                    </button>
                 </form>
             )}
         />

@@ -8,8 +8,8 @@ const mapDispatchToProps = dispatch => ({
 
 export const withModal = (Component) => {
     const componentWithModal = (props) => {
-        const {openModal, ...passThroughProps } = props;
-        return <Component clickHandler={openModal} {...passThroughProps}/>
+        const {openModal, children, ...passThroughProps } = props;
+        return <Component onClick={openModal} {...passThroughProps}>{children}</Component>
     }
     const componentWithModalState = connect(null, mapDispatchToProps)(componentWithModal);
     return componentWithModalState;

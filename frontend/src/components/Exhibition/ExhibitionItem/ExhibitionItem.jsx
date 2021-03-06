@@ -3,7 +3,6 @@ import s from "./ExhibitionItem.module.scss";
 
 import React, {useState} from "react";
 import ExhibitionItemImg from "./ExhibitionItemImg/ExhibitionItemImg";
-import ExhibitionItemBtn, {BTN_COLOR_GRAY, BTN_COLOR_GREEN} from "./ExhibitionItemBtn/ExhibitionItemBtn";
 import {withModal} from "../../../hoc/withModal";
 
 const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb, priceOld, priceNew}) => {
@@ -13,7 +12,7 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
         setBtnSizeState(!btnSizeState);
     }
 
-    const EnhancedComponent = withModal(ExhibitionItemBtn);
+    const BtnOpenModal = withModal('button');
     return (
         <div className={s.item}>
             <div className={s.discount}>
@@ -38,8 +37,10 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
                 </div>
             </div>
             <div className="sale_item__btn__container">
-                <ExhibitionItemBtn textDefault={btnSizeState ? "Размеры" : "Фото"} clickHandler={btnSizeClickHandler} color={BTN_COLOR_GRAY} />
-                <EnhancedComponent textDefault={"Заказать"} color={BTN_COLOR_GREEN} />
+                <button className={s.btnSizes} onClick={btnSizeClickHandler}>
+                    {btnSizeState ? "Размеры" : "Фото"}
+                </button>
+                <BtnOpenModal className={s.btnOrder}>Заказать</BtnOpenModal>
             </div>
         </div>
     );
