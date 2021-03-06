@@ -2,7 +2,13 @@ import React from 'react';
 import {Field, Form} from 'react-final-form';
 import {lengthSetup, required} from '../../../../utils/validators/validators';
 import s from './ContactForm.module.scss';
+import {formatWithOnlyLetters, formatWithPhonePattern} from '../../../../utils/formatInputs/formatInputs';
 
+// Format inputs
+const formatPhonePattern = formatWithPhonePattern;
+const formatOnlyLetters = formatWithOnlyLetters;
+
+// Validators
 const validateRequired = required;
 const validateLength = lengthSetup(17);
 
@@ -16,6 +22,7 @@ const ContactForm = () => {
                         <div className='col-lg-3 offset-lg-1'>
                             <Field
                                 name='name'
+                                parse={formatOnlyLetters}
                                 validate={validateRequired}
                             >
                                 {({input, meta}) => {
@@ -30,6 +37,7 @@ const ContactForm = () => {
                         <div className='col-lg-3'>
                             <Field
                                 name='phone'
+                                parse={formatPhonePattern}
                                 validate={validateLength}
                             >
                                 {({input, meta}) => {

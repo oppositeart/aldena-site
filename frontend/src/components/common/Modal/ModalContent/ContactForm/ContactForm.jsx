@@ -2,30 +2,14 @@ import s from "./ContactForm.module.scss";
 import React from "react";
 import withStyleGreenBtn from "../../../../../hoc/withStyleGreenBtn/withStyleGreenBtn";
 import {Field, Form} from "react-final-form";
-import formatStringByPattern from "format-string-by-pattern";
 import {lengthSetup, required} from '../../../../../utils/validators/validators';
+import {formatWithOnlyLetters, formatWithPhonePattern} from '../../../../../utils/formatInputs/formatInputs';
 
 const StyledGreenBtn = withStyleGreenBtn('button');
 
-const formatPhonePattern = (anyString) => {
-    let onlyNumbers = anyString.replace(/[^\d]/g, '');
-
-    const firstChar = onlyNumbers.charAt(0);
-    if (firstChar && firstChar !== "3") {
-        if (firstChar === "8") {
-            onlyNumbers = "3" + onlyNumbers;
-        }
-        else {
-            onlyNumbers = "38" + onlyNumbers;
-        }
-    }
-
-    return formatStringByPattern ('+38(000)999-99-99', onlyNumbers);
-};
-
-const formatOnlyLetters = (anyString) => (
-    anyString.replace(/[^a-zA-Zа-яА-Я]/g, '')
-)
+// Format inputs
+const formatPhonePattern = formatWithPhonePattern;
+const formatOnlyLetters = formatWithOnlyLetters;
 
 // Validators
 const validateRequired = required;
