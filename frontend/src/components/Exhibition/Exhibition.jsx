@@ -1,7 +1,9 @@
 import React from 'react';
 import SectionHeader from "../SectionHeader/SectionHeader";
 import ExhibitionItemList from "./ExhibitionItemList/ExhibitionItemList";
+import CallToAction from './CallToAction/CallToAction';
 
+const sectionId = "sale";
 const headerTitle = "Распродажа экспозиции";
 const headerDescription = "Купить мебель с экспозиции — это решение для людей, которые хотят получить современное, " +
     "качественное изделие по выгодной цене без ожидания его изготовления. Хотите познакомиться с изделием поближе? " +
@@ -9,8 +11,6 @@ const headerDescription = "Купить мебель с экспозиции —
     "Закажите понравившуюся мебель уже сегодня!";
 
 const Exhibition = () => {
-    const sectionId = "sale";
-
     return (
         <section className="sale" id={sectionId}>
             <div className="container">
@@ -23,6 +23,7 @@ const Exhibition = () => {
                     <ExhibitionItemList />
                 </div>
             </div>
+            <CallToAction />
         </section>
     );
 }
