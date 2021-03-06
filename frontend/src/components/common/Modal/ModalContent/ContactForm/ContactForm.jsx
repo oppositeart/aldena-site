@@ -3,6 +3,7 @@ import React from "react";
 import withStyleGreenBtn from "../../../../../hoc/withStyleGreenBtn/withStyleGreenBtn";
 import {Field, Form} from "react-final-form";
 import formatStringByPattern from "format-string-by-pattern";
+import {lengthSetup, required} from '../../../../../utils/validators/validators';
 
 const StyledGreenBtn = withStyleGreenBtn('button');
 
@@ -27,8 +28,8 @@ const formatOnlyLetters = (anyString) => (
 )
 
 // Validators
-const validateRequired = (value) => (value ? undefined : 'Заполните поле');
-const validatePhone = (value) => (value && value.length === 17 ? undefined : 'Заполните поле');
+const validateRequired = required;
+const validateLength = lengthSetup(17);
 
 const ContactForm = ({isPending, handleClose, handleSendForm}) => {
     return (
@@ -58,7 +59,7 @@ const ContactForm = ({isPending, handleClose, handleSendForm}) => {
                     <Field
                         name="phone"
                         parse={value => formatPhonePattern(value)}
-                        validate={validatePhone}
+                        validate={validateLength}
                     >
                         {({ input, meta }) => {
                             const clName = (meta.error && meta.touched) ? s.inputError : s.input;
