@@ -1,3 +1,5 @@
+@use "Assets/scss/buttons" as btn;
+
 .info {
     display: flex;
     flex-direction: column;
@@ -11,6 +13,10 @@
     align-items: center;
 }
 .btn {
-    margin-top: 1.75rem;
-    align-self: flex-start;
+    @include btn.green;
+
+    & {
+        margin-top: 1.75rem;
+        align-self: flex-start;
+    }
 }
