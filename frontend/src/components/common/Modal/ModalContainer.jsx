@@ -2,9 +2,10 @@ import React from "react";
 import Modal from "./Modal";
 import {connect} from "react-redux";
 import modalActionCreators from "../../../store/actionCreators/modalActionCreators";
+import formActionCreators from '../../../store/actionCreators/formActionCreators';
 
 const ModalContainer = (props) => {
-    const {closeModal, afterCloseAnimModal, sendModal, ...passThroughProps} = props;
+    const {closeModal, afterCloseAnimModal, sendForm, ...passThroughProps} = props;
     const handleClose = (e) => {
         // Prevent multiply event triggering cause bubbling
         if (e.currentTarget === e.target) {
@@ -18,7 +19,9 @@ const ModalContainer = (props) => {
         }
     }
     const handleSendForm = (values) => {
-        sendModal(values);
+        sendForm(values, [
+            {action: modalActionCreators.nextModalStage}
+        ]);
     }
 
     return (
@@ -29,8 +32,9 @@ const ModalContainer = (props) => {
 const mapStateToProps = state => ({
     isOpen: state.modalReducer.isOpen,
     stage: state.modalReducer.stage,
-    isSuccess: state.modalReducer.isSuccess,
-    isPending: state.modalReducer.isPending
+    header: state.modalReducer.header,
+    isSuccess: state.formReducer.isSuccess,
+    isPending: state.formReducer.isPending
 })
 
 export default connect(
@@ -38,6 +42,6 @@ export default connect(
     {
         closeModal: modalActionCreators.closeModal,
         afterCloseAnimModal: modalActionCreators.afterCloseAnimModal,
-        sendModal: modalActionCreators.sendModal
+        sendForm: formActionCreators.sendForm
     }
 )(ModalContainer);

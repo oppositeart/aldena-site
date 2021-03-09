@@ -1,6 +1,6 @@
 import React from 'react';
 import s from './CallToAction.module.scss';
-import ContactForm from './ContactForm/ContactForm';
+import ContactFormContainer from './ContactForm/ContactFormContainer';
 
 const CallToAction = () => {
     return (
@@ -13,7 +13,7 @@ const CallToAction = () => {
                     </div>
                 </div>
                 <div className='row'>
-                    <ContactForm />
+                    <ContactFormContainer />
                 </div>
             </div>
         </div>

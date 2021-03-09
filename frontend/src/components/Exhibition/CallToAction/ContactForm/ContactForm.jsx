@@ -12,10 +12,10 @@ const formatOnlyLetters = formatWithOnlyLetters;
 const validateRequired = required;
 const validateLength = lengthSetup(17);
 
-const ContactForm = () => {
+const ContactForm = ({handleOnSubmit, isPending}) => {
     return (
         <Form
-            onSubmit={() => {}}
+            onSubmit={handleOnSubmit}
             render={({handleSubmit}) => (
                 <form onSubmit={handleSubmit}>
                     <div className='row'>
@@ -50,7 +50,7 @@ const ContactForm = () => {
                             </Field>
                         </div>
                         <div className='col-lg-4'>
-                            <button type='submit' className={s.btnSubmit}>Получить
+                            <button type='submit' className={s.btnSubmit} disabled={isPending}>Получить
                                 консультацию
                             </button>
                         </div>

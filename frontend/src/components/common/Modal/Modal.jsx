@@ -14,7 +14,7 @@ const usePrevious = value => {
 }
 
 const Modal = (props) => {
-    const {isOpen, handleClose, handleAfterCloseAnim, ...passThroughProps} = props;
+    const {isOpen, handleClose, handleAfterCloseAnim, header, ...passThroughProps} = props;
     const modalId = "micromodal";
 
     // Use miromodal API
@@ -48,7 +48,7 @@ const Modal = (props) => {
                 <div className={s.micromodal__container} role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
                     <header className={s.header}>
                         <h2 className={s.header__title} id="modal-1-title">
-                            Оформление заявки
+                            {header}
                         </h2>
                         <button className={s.closeBtn} aria-label="Close modal" onClick={handleClose}></button>
                     </header>
