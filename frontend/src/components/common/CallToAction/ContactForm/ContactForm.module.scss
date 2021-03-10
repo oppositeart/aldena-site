@@ -1,0 +1,16 @@
+@use "Assets/scss/buttons" as btn;
+
+.form {
+    .btnSubmit {
+        @include btn.green;
+
+        width: 100%;
+    }
+    .textarea {
+        height: 115px;
+        resize: none;
+        padding-top: 14px;
+        margin-bottom: 14px;
+    }
+}
+

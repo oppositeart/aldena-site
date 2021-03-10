@@ -1,7 +1,7 @@
 import React from 'react';
 import SectionHeader from "../SectionHeader/SectionHeader";
 import ExhibitionItemList from "./ExhibitionItemList/ExhibitionItemList";
-import CallToAction from './CallToAction/CallToAction';
+import CallToAction from '../common/CallToAction/CallToAction';
 
 const sectionId = "sale";
 const headerTitle = "Распродажа экспозиции";
@@ -23,7 +23,15 @@ const Exhibition = () => {
                     <ExhibitionItemList />
                 </div>
             </div>
-            <CallToAction />
+            <CallToAction
+                headerContent={
+                    <>
+                        <h3>Не знаете как правильно выбрать кухню?</h3>
+                        <h3>Получите бесплатную консультацию от специалиста!</h3>
+                    </>
+                }
+
+            />
         </section>
     );
 }

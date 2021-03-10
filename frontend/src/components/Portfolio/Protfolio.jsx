@@ -1,6 +1,7 @@
 import React from "react";
 import SectionHeader from "../SectionHeader/SectionHeader";
 import CarouselContainer from "../Gallery/CarouselContainer";
+import CallToAction from '../common/CallToAction/CallToAction';
 
 const headerTitle = "Наши работы";
 const headerDescription = "Благодаря подбору качественных материалов, интересных цветовых решений, " +
@@ -22,6 +23,15 @@ const Portfolio = () => {
                     <CarouselContainer />
                 </div>
             </div>
+            <CallToAction
+                headerContent={
+                    <>
+                        <h3>Узнайте ориентировочную стоимость Вашей кухни!</h3>
+                        <p>Заполните форму обратной связи и наш менеджер свяжется с Вами.</p>
+                    </>
+                }
+                isExtended={true}
+            />
         </section>
     );
 }

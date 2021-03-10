@@ -1,4 +1,6 @@
-@use "Assets/scss/buttons" as btn;
+@use "Assets/scss/templateColors" as colors;
+
+$clr-white: colors.$black-1;
 
 .input {
     display: block;
@@ -8,7 +10,7 @@
     font-size: 14px;
     line-height: 1.42857143;
     color: #555;
-    background-color: #f1f1f1;
+    background-color: $clr-white;
     border: 1px solid #9c9c9c;
     background-image: none;
     border-radius: 3px;
@@ -20,7 +22,6 @@
         color: #898989;
     }
 }
-
 .inputError {
     @extend .input;
 
@@ -30,10 +31,4 @@
     &::placeholder {
         color: #bd0e0e;
     }
-}
-
-.btnSubmit {
-    @include btn.green;
-
-    width: 100%;
 }

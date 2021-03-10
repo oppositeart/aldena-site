@@ -1,7 +1,7 @@
 import formatStringByPattern from 'format-string-by-pattern';
 
 export const formatWithPhonePattern = (anyString) => {
-    let onlyNumbers = anyString.replace(/[^\d]/g, '');
+    let onlyNumbers = formatWithOnlyNumbers(anyString);
 
     const firstChar = onlyNumbers.charAt(0);
     if (firstChar && firstChar !== "3") {
@@ -18,4 +18,8 @@ export const formatWithPhonePattern = (anyString) => {
 
 export const formatWithOnlyLetters = (anyString) => (
     anyString.replace(/[^a-zA-Zа-яА-Я]/g, '')
+)
+
+export const formatWithOnlyNumbers = (anyString) => (
+    anyString.replace(/[^\d]/g, '')
 )

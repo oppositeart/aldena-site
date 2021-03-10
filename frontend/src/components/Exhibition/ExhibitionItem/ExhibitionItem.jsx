@@ -3,7 +3,7 @@ import s from "./ExhibitionItem.module.scss";
 
 import React, {useState} from "react";
 import ExhibitionItemImg from "./ExhibitionItemImg/ExhibitionItemImg";
-import {withModal} from "../../../hoc/withModal";
+import {withModal} from "../../../hoc/Modal/withModal";
 
 const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb, priceOld, priceNew}) => {
     const [btnSizeState, setBtnSizeState] = useState(true);
