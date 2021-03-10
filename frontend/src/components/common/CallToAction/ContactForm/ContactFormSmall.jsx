@@ -3,7 +3,11 @@ import s from './ContactForm.module.scss';
 import FieldLetters from '../../FormFields/FieldLetters';
 import FieldPhone from '../../FormFields/FieldPhone';
 
-const ContactFormSmall = ({handleSubmit, isPending}) => {
+const description = 'Получить консультацию';
+
+const ContactFormSmall = ({handleSubmit, isPending, setModalHeader}) => {
+    setModalHeader(description);
+
     return (
         <form onSubmit={handleSubmit} className={s.form}>
             <div className='row'>
@@ -15,7 +19,7 @@ const ContactFormSmall = ({handleSubmit, isPending}) => {
                 </div>
                 <div className='col-lg-4'>
                     <button type='submit' className={s.btnSubmit} disabled={isPending}>
-                        Получить консультацию
+                        {description}
                     </button>
                 </div>
             </div>

@@ -5,7 +5,11 @@ import FieldTextarea from '../../FormFields/FieldTextarea';
 import FieldNumbers from '../../FormFields/FieldNumbers';
 import FieldLetters from '../../FormFields/FieldLetters';
 
-const ContactFormExtended = ({handleSubmit, isPending}) => {
+const description = 'Узнать стоимость';
+
+const ContactFormExtended = ({handleSubmit, isPending, setModalHeader}) => {
+    setModalHeader(description);
+
     return (
         <form onSubmit={handleSubmit} className={s.form}>
             <div className='row'>
@@ -17,7 +21,7 @@ const ContactFormExtended = ({handleSubmit, isPending}) => {
                 <div className='col-lg-8'>
                     <FieldTextarea addClassName={s.textarea} name={'message'} placeholder={'Дополнительные комментарии...'} maxLength={100} />
                     <button type='submit' className={s.btnSubmit} disabled={isPending}>
-                        Узнать стоимость
+                        {description}
                     </button>
                 </div>
             </div>

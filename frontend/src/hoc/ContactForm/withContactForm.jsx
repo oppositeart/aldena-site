@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {connect} from 'react-redux';
 import formActionCreators from '../../store/actionCreators/formActionCreators';
 import modalActionCreators from '../../store/actionCreators/modalActionCreators';
@@ -11,6 +11,7 @@ const withContactForm = (Component) => {
 
     const ComponentWithContactForm = (props) => {
         const {sendForm, isPending, ...passThroughProps } = props;
+        const [modalHeader, setModalHeader] = useState('');
 
         const handleOnSubmit = (values) => {
             // Passed callBack actions
@@ -20,7 +21,7 @@ const withContactForm = (Component) => {
                 },
                 {
                     action: modalActionCreators.openModal,
-                    value: 'Получить консультацию'
+                    value: modalHeader
                 }
             ]);
         }
@@ -29,7 +30,7 @@ const withContactForm = (Component) => {
             <Form
                 onSubmit={handleOnSubmit}
                 render={({handleSubmit}) => {
-                    return <Component handleSubmit={handleSubmit} isPending={isPending} {...passThroughProps}/>
+                    return <Component handleSubmit={handleSubmit} isPending={isPending} setModalHeader={setModalHeader} {...passThroughProps}/>
                 }}
             />
         );
