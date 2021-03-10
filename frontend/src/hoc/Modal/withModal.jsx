@@ -1,5 +1,5 @@
 import React from "react";
-import modalActionCreators from "../store/actionCreators/modalActionCreators";
+import modalActionCreators from "../../store/actionCreators/modalActionCreators";
 import {connect} from "react-redux";
 
 const mapDispatchToProps = dispatch => ({
