@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import s from './ContactForm.module.scss';
 import FieldPhone from '../../FormFields/FieldPhone';
 import FieldTextarea from '../../FormFields/FieldTextarea';
@@ -8,7 +8,10 @@ import FieldLetters from '../../FormFields/FieldLetters';
 const description = 'Узнать стоимость';
 
 const ContactFormExtended = ({handleSubmit, isPending, setModalHeader}) => {
-    setModalHeader(description);
+    useEffect(() => {
+        setModalHeader(description);
+    }, [setModalHeader]);
+
 
     return (
         <form onSubmit={handleSubmit} className={s.form}>
