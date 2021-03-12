@@ -28,9 +28,10 @@ const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slide
             naturalSlideHeight={naturalSlideHeight}
             totalSlides={imagesArr.length}
             visibleSlides={slideCount}
+            hasMasterSpinner={true}
         >
             <div ref={sliderRef}>
-                <Slider>
+                <Slider className={s.slider}>
                     {imagesArr.map((img, indx) => {
                         return (
                             <Slide key={indx} innerClassName={s.image} index={indx}>

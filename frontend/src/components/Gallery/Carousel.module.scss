@@ -5,3 +5,6 @@ $padding: _padding;
 .image {
     padding: 0 $padding;
 }
+.slider:focus {
+    outline: none;
+}
