@@ -4,11 +4,13 @@ import createSagaMiddleware from "redux-saga";
 import sendFormSaga from "./sagas/sendFormSaga";
 import formReducer from './reducers/formReducer';
 import galleryReducer from './reducers/galleryReducer';
+import photoSwipeReducer from './reducers/photoSwipeReducer';
 
 const reducers = combineReducers({
     modalReducer,
     formReducer,
-    galleryReducer
+    galleryReducer,
+    photoSwipeReducer
 });
 
 const sagaMiddleware = createSagaMiddleware();

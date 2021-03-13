@@ -4,6 +4,7 @@ import s from "./Carousel/Carousel.module.scss";
 import PhotoSwipe from 'react-photoswipe-2';
 import 'react-photoswipe-2/lib/photoswipe.css';
 import {connect} from 'react-redux';
+import photoSwipeActionCreators from '../../store/actionCreators/photoSwipeActionCreators';
 
 const sliderImgInitialWidth = 635;
 const sliderImgInitialHeight = 635;
@@ -13,10 +14,10 @@ const options = {
     shareEl: false
 }
 
-const GalleryContainer = ({imagesArr}) => {
+const GalleryContainer = ({imagesArr, openPhotoSwipe, setPhotoSwipeItems}) => {
     const sliderRef = useRef(null);
     const [slideCount, setSlideCount] = useState(1);
-    const [isOpen, setIsOpen] = useState(false);
+    const [photoSwipeImages, setPhotoSwipeImages] = useState([]);
 
     useEffect(() => {
         window.addEventListener("resize", onResize);
@@ -25,6 +26,16 @@ const GalleryContainer = ({imagesArr}) => {
             window.removeEventListener("resize", onResize)
         }
     }, []);
+
+    useEffect(() => {
+        setPhotoSwipeImages(
+            imagesArr.map(img => ({
+                src: img.large,
+                w: img.largeW,
+                h: img.largeH
+            }))
+        );
+    }, [imagesArr]);
 
     const onResize = () => {
         const sliderWidth = sliderRef.current.getBoundingClientRect().width;
@@ -39,11 +50,9 @@ const GalleryContainer = ({imagesArr}) => {
         return initWidth + parseInt(s._padding);
     }
 
-    const handleImageClick = () => {
-        setIsOpen(true);
-    }
-    const handlePhotoSwipeClose = () => {
-        setIsOpen(false);
+    const handleImageClick = (slideIndex) => {
+        setPhotoSwipeItems(photoSwipeImages);
+        openPhotoSwipe(slideIndex);
     }
 
     return (
@@ -56,18 +65,6 @@ const GalleryContainer = ({imagesArr}) => {
                 ref={sliderRef}
                 handleImageClick={handleImageClick}
             />
-            <PhotoSwipe
-                isOpen={isOpen}
-                options={options}
-                items={
-                    imagesArr.map(img => ({
-                            src: img.large,
-                            w: img.largeW,
-                            h: img.largeH
-                        }))
-                }
-                onClose={handlePhotoSwipeClose}
-            />
         </>
     );
 }
@@ -78,4 +75,7 @@ const mapStateToProps = state => {
     }
 }
 
-export default connect(mapStateToProps)(GalleryContainer);
+export default connect(mapStateToProps, {
+    openPhotoSwipe: photoSwipeActionCreators.open,
+    setPhotoSwipeItems: photoSwipeActionCreators.setItems
+})(GalleryContainer);

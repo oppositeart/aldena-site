@@ -7,6 +7,7 @@ import Features from "./components/Features/Features";
 import Portfolio from "./components/Portfolio/Protfolio";
 import Contacts from "./components/Contacts/Contacts";
 import Footer from './components/Footer/Footer';
+import PhotoSwipeContainer from './components/common/PhotoSwipe/PhotoSwipeContainer';
 
 function App() {
   return (
@@ -19,6 +20,8 @@ function App() {
         <Contacts />
         <Footer />
 
+        {/* PhotoSwipeContainer to show image galleries */}
+        <PhotoSwipeContainer />
         {/* ModalContainer should be in the bottom */}
         <ModalContainer />
     </div>

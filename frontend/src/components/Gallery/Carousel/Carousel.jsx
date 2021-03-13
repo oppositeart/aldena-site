@@ -17,9 +17,9 @@ const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slide
         setMouseMove(false);
         setMouseDown(true);
     }
-    const handleMouseUp = () => {
+    const handleMouseUp = (indx) => {
         setMouseDown(false);
-        !isMouseMove && handleImageClick();
+        !isMouseMove && handleImageClick(indx);
     }
 
     return (
@@ -41,7 +41,7 @@ const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slide
                                     className={s.image}
                                     src={img}
                                     onMouseDown={handleMouseDown}
-                                    onMouseUp={handleMouseUp}
+                                    onMouseUp={() => handleMouseUp(indx)}
                                     {...((isMouseDown &&!isMouseMove) && {onMouseMove: handleMouseMove})}
                                 />
                             </Slide>
