@@ -29,6 +29,8 @@ const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slide
             totalSlides={imagesArr.length}
             visibleSlides={slideCount}
             hasMasterSpinner={true}
+            interval={5000}
+            isPlaying={true}
         >
             <div ref={sliderRef}>
                 <Slider className={s.slider}>
