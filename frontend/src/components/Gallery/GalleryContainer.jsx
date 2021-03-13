@@ -1,35 +1,19 @@
 import React, {useEffect, useRef, useState} from "react";
-import Carousel from "./Carousel";
-import s from "./Carousel.module.scss";
+import Carousel from "./Carousel/Carousel";
+import s from "./Carousel/Carousel.module.scss";
 import PhotoSwipe from 'react-photoswipe-2';
 import 'react-photoswipe-2/lib/photoswipe.css';
+import {connect} from 'react-redux';
 
-// Images
-import tmb_kitchen_01 from "Assets/images/portfolio/thumbnail/tmb_kitchen_01.jpg";
-import lrg_kitchen_01 from "Assets/images/portfolio/large/lrg_kitchen_01.jpg";
-
-const imagesInitialWidth = 635;
-const imagesInitialHeight = 635;
+const sliderImgInitialWidth = 635;
+const sliderImgInitialHeight = 635;
 const maxImageWidth = 415;
-
-const items = [
-    {
-        src: lrg_kitchen_01,
-        w: 960,
-        h: 1280
-    },
-    {
-        src: lrg_kitchen_01,
-        w: 960,
-        h: 1280
-    },
-];
 
 const options = {
     shareEl: false
 }
 
-const CarouselContainer = () => {
+const GalleryContainer = ({imagesArr}) => {
     const sliderRef = useRef(null);
     const [slideCount, setSlideCount] = useState(1);
     const [isOpen, setIsOpen] = useState(false);
@@ -44,7 +28,7 @@ const CarouselContainer = () => {
 
     const onResize = () => {
         const sliderWidth = sliderRef.current.getBoundingClientRect().width;
-        if (sliderWidth < imagesInitialWidth) {
+        if (sliderWidth < sliderImgInitialWidth) {
             setSlideCount(1);
         } else {
             setSlideCount(Math.ceil(sliderWidth / maxImageWidth));
@@ -65,21 +49,33 @@ const CarouselContainer = () => {
     return (
         <>
             <Carousel
-                naturalSlideWidth={calculateInitWidth(imagesInitialWidth)}
-                naturalSlideHeight={imagesInitialHeight}
+                naturalSlideWidth={calculateInitWidth(sliderImgInitialWidth)}
+                naturalSlideHeight={sliderImgInitialHeight}
                 slideCount={slideCount}
-                imagesArr={[tmb_kitchen_01, tmb_kitchen_01, tmb_kitchen_01, tmb_kitchen_01, tmb_kitchen_01, tmb_kitchen_01, tmb_kitchen_01]}
+                imagesArr={imagesArr.map(img => img.thumb)}
                 ref={sliderRef}
                 handleImageClick={handleImageClick}
             />
             <PhotoSwipe
                 isOpen={isOpen}
                 options={options}
-                items={items}
+                items={
+                    imagesArr.map(img => ({
+                            src: img.large,
+                            w: img.largeW,
+                            h: img.largeH
+                        }))
+                }
                 onClose={handlePhotoSwipeClose}
             />
         </>
     );
 }
 
-export default CarouselContainer;
+const mapStateToProps = state => {
+    return {
+        imagesArr: state.galleryReducer.imagesSrc
+    }
+}
+
+export default connect(mapStateToProps)(GalleryContainer);

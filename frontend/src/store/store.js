@@ -3,10 +3,12 @@ import modalReducer from "./reducers/modalReducer";
 import createSagaMiddleware from "redux-saga";
 import sendFormSaga from "./sagas/sendFormSaga";
 import formReducer from './reducers/formReducer';
+import galleryReducer from './reducers/galleryReducer';
 
 const reducers = combineReducers({
     modalReducer,
-    formReducer
+    formReducer,
+    galleryReducer
 });
 
 const sagaMiddleware = createSagaMiddleware();

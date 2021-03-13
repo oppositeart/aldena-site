@@ -1,6 +1,6 @@
 import React from "react";
 import SectionHeader from "../SectionHeader/SectionHeader";
-import CarouselContainer from "../Gallery/CarouselContainer";
+import GalleryContainer from "../Gallery/GalleryContainer";
 import CallToAction from '../common/CallToAction/CallToAction';
 
 const headerTitle = "Наши работы";
@@ -20,7 +20,7 @@ const Portfolio = () => {
             </div>
             <div className="container-fluid">
                 <div className="row">
-                    <CarouselContainer />
+                    <GalleryContainer />
                 </div>
             </div>
             <CallToAction
