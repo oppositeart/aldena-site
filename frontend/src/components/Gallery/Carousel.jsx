@@ -34,8 +34,9 @@ const Carousel = React.forwardRef(({naturalSlideWidth, naturalSlideHeight, slide
                 <Slider className={s.slider}>
                     {imagesArr.map((img, indx) => {
                         return (
-                            <Slide key={indx} innerClassName={s.image} index={indx}>
+                            <Slide key={indx} innerClassName={s.slide} index={indx}>
                                 <Image
+                                    className={s.image}
                                     src={img}
                                     onMouseDown={handleMouseDown}
                                     onMouseUp={handleMouseUp}

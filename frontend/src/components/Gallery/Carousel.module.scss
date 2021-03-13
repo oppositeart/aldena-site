@@ -2,9 +2,13 @@
 
 $padding: _padding;
 
-.image {
-    padding: 0 $padding;
-}
 .slider:focus {
     outline: none;
+}
+.slide {
+    padding: 0 $padding;
+
+}
+.image {
+    cursor: pointer;
 }
