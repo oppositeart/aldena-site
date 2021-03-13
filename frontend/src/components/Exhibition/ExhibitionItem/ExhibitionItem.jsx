@@ -1,15 +1,19 @@
-// Styles
-import s from "./ExhibitionItem.module.scss";
-
 import React, {useState} from "react";
 import ExhibitionItemImg from "./ExhibitionItemImg/ExhibitionItemImg";
 import {withModal} from "../../../hoc/Modal/withModal";
+import s from "./ExhibitionItem.module.scss";
 
-const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb, priceOld, priceNew}) => {
+const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb, priceOld, priceNew, handleOpenPhotoSwipe}) => {
     const [btnSizeState, setBtnSizeState] = useState(true);
 
-    const btnSizeClickHandler = (e) => {
+    const btnSizeClickHandler = () => {
         setBtnSizeState(!btnSizeState);
+    }
+
+    const handleClick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleOpenPhotoSwipe(btnSizeState ? 0 : 1);
     }
 
     const BtnOpenModal = withModal('button');
@@ -19,8 +23,8 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
                 -14%
             </div>
             { btnSizeState
-                ? <ExhibitionItemImg imgLrg={imgPhotoLrg} imgTmb={imgPhotoTmb} alt={"Распродажа"}/>
-                : < ExhibitionItemImg imgLrg={imgSizeLrg} imgTmb={imgSizeTmb} alt={"Размеры изделия"} />
+                ? <ExhibitionItemImg imgLrg={imgPhotoLrg} imgTmb={imgPhotoTmb} alt={"Распродажа"} handleClick={handleClick} />
+                : < ExhibitionItemImg imgLrg={imgSizeLrg} imgTmb={imgSizeTmb} alt={"Размеры изделия"} handleClick={handleClick} />
             }
             <div className={s.title}>
                 <h4>{title}</h4>
@@ -36,7 +40,7 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
                     <span className={s.price__currency}> грн.</span>
                 </div>
             </div>
-            <div className="sale_item__btn__container">
+            <div>
                 <button className={s.btnSizes} onClick={btnSizeClickHandler}>
                     {btnSizeState ? "Размеры" : "Фото"}
                 </button>

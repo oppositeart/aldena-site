@@ -2,6 +2,7 @@ import React from 'react';
 import SectionHeader from "../SectionHeader/SectionHeader";
 import ExhibitionItemList from "./ExhibitionItemList/ExhibitionItemList";
 import CallToAction from '../common/CallToAction/CallToAction';
+import ExhibitionItemListContainer from './ExhibitionItemList/ExhibitionItemListContainer';
 
 const sectionId = "sale";
 const headerTitle = "Распродажа экспозиции";
@@ -20,7 +21,7 @@ const Exhibition = () => {
                     </div>
                 </div>
                 <div className="row">
-                    <ExhibitionItemList />
+                    <ExhibitionItemListContainer />
                 </div>
             </div>
             <CallToAction

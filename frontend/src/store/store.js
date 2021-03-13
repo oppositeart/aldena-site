@@ -5,12 +5,14 @@ import sendFormSaga from "./sagas/sendFormSaga";
 import formReducer from './reducers/formReducer';
 import galleryReducer from './reducers/galleryReducer';
 import photoSwipeReducer from './reducers/photoSwipeReducer';
+import exhibitionReducer from './reducers/exhibitionReducer';
 
 const reducers = combineReducers({
     modalReducer,
     formReducer,
     galleryReducer,
-    photoSwipeReducer
+    photoSwipeReducer,
+    exhibitionReducer
 });
 
 const sagaMiddleware = createSagaMiddleware();
