@@ -19,7 +19,7 @@ const ContactFormExtended = ({handleSubmit, isPending, setModalHeader}) => {
                 <div className='col-lg-4'>
                     <FieldLetters name={'name'} placeholder={'Введите Ваше Имя*'} maxLength={30} />
                     <FieldPhone name={'phone'} placeholder={'Введите номер телефона*'} maxLength={17} />
-                    <FieldNumbers name={'square'} placeholder={'Площадь помещения (m&sup2;)'} maxLength={6} />
+                    <FieldNumbers name={'square'} placeholder={'Площадь помещения (m²)'} maxLength={6} />
                 </div>
                 <div className='col-lg-8'>
                     <FieldTextarea addClassName={s.textarea} name={'message'} placeholder={'Дополнительные комментарии...'} maxLength={100} />
