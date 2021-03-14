@@ -13,6 +13,7 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
     const handleClick = e => {
         e.preventDefault();
         e.stopPropagation();
+        // Set image index which will be open
         handleOpenPhotoSwipe(btnSizeState ? 0 : 1);
     }
 
