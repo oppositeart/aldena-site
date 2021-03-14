@@ -1,0 +1,11 @@
+{
+  "short_name": "Aldena",
+  "name": "Aldena | Мебельная компания",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}
