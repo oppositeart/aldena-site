@@ -9,7 +9,7 @@ import tmb_kitchen_gray_sizes from "Assets/images/exhibition/sizes/thumbnail/tmb
 const initialState = {
     items: [
         {
-            title: "Кухня «Хай-тек»",
+            title: 'Кухня «Хай-тек»',
             photo: {
                 large: lrg_kitchen_gray,
                 thumb: tmb_kitchen_gray,
@@ -23,8 +23,8 @@ const initialState = {
                 largeH: 960
             },
             price: {
-                old: "37\t 000",
-                new: "31\t 999"
+                old: 37000,
+                new: 31999
             }
         }
     ]

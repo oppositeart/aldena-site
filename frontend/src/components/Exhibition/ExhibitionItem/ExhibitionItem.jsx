@@ -1,10 +1,15 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import ExhibitionItemImg from "./ExhibitionItemImg/ExhibitionItemImg";
 import {withModal} from "../../../hoc/Modal/withModal";
 import s from "./ExhibitionItem.module.scss";
 
 const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb, priceOld, priceNew, handleOpenPhotoSwipe}) => {
     const [btnSizeState, setBtnSizeState] = useState(true);
+    const [discount, setDiscount] = useState(0);
+
+    useEffect(() => {
+        setDiscount(calcDiscount(priceOld, priceNew));
+    }, [priceOld, priceNew]);
 
     const btnSizeClickHandler = () => {
         setBtnSizeState(!btnSizeState);
@@ -17,11 +22,24 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
         handleOpenPhotoSwipe(btnSizeState ? 0 : 1);
     }
 
+    const priceToString = (priceInt) => {
+        let result = '';
+        let numStr = priceInt.toString();
+        for (let i = 0; i < numStr.length; i++) {
+            result = numStr[(numStr.length - 1) - i] + (i !== 0 && i % 3 === 0 ? '\t ': '') + result;
+        }
+        return result;
+    }
+
+    const calcDiscount = (pOld, pNew) => {
+        return Math.ceil((pOld - pNew) / pOld * 100) * -1;
+    }
+
     const BtnOpenModal = withModal('button');
     return (
         <div className={s.item}>
             <div className={s.discount}>
-                -14%
+                {discount + '%'}
             </div>
             { btnSizeState
                 ? <ExhibitionItemImg imgLrg={imgPhotoLrg} imgTmb={imgPhotoTmb} alt={"Распродажа"} handleClick={handleClick} />
@@ -33,11 +51,11 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
             <div className={s.price}>
                 <div className={s.price__old}>
                     <div className={s.price__line}></div>
-                    <span>{priceOld}</span>
+                    <span>{priceToString(priceOld)}</span>
                     <span className={s.price__currency}> грн.</span>
                 </div>
                 <div className={s.price__new}>
-                    <span>{priceNew}</span>
+                    <span>{priceToString(priceNew)}</span>
                     <span className={s.price__currency}> грн.</span>
                 </div>
             </div>
