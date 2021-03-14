@@ -9,7 +9,7 @@ const ExhibitionItemListContainer = ({itemsList, openPhotoSwipe, setPhotoSwipeIt
         openPhotoSwipe(index);
     }
     return (
-        <ExhibitionItemList itemsList={itemsList} handleOpenPhotoSwipe={handleOpenPhotoSwipe} setPhotoSwipeItems={setPhotoSwipeItems} />
+        <ExhibitionItemList itemsList={itemsList} handleOpenPhotoSwipe={handleOpenPhotoSwipe} />
     );
 }
 
