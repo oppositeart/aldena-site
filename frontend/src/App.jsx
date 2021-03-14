@@ -12,7 +12,7 @@ import PhotoSwipeContainer from './components/common/PhotoSwipe/PhotoSwipeContai
 function App() {
   return (
     <div className="app-wrapper">
-        <Header btnRequestLink={"#request"} btnExploreLink={"#explore"} />
+        <Header />
         <Exhibition />
         <About />
         <Features />

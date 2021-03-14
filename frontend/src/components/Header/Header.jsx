@@ -6,6 +6,9 @@ import logo from "Assets/images/logo_white.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 
+const btnRequestLink = '#calculate';
+const btnExploreLink = '#about';
+
 class Header extends React.Component {
     constructor(props){
         super(props);
@@ -35,8 +38,6 @@ class Header extends React.Component {
 
 
     render() {
-        const {btnRequestLink, btnExploreLink} = this.props;
-
         return (
             <header className={`header ${s.parallax} page`} id="HOME">
                 {/*Parallax div with bg*/}

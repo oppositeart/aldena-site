@@ -4,11 +4,11 @@ import ContactFormExtended from './ContactForm/ContactFormExtended';
 import withContactForm from '../../../hoc/ContactForm/withContactForm';
 import ContactFormSmall from './ContactForm/ContactFormSmall';
 
-const CallToAction = ({headerContent, isExtended = false}) => {
+const CallToAction = ({headerContent, isExtended = false, customId = ''}) => {
     const ContactFrom = isExtended ? withContactForm(ContactFormExtended) : withContactForm(ContactFormSmall);
 
     return (
-        <div className={`container-fluid ${s.container}`}>
+        <div className={`container-fluid ${s.container}`} {...(customId ? {id: customId} : {})}>
             <div className='container'>
                 <div className='row'>
                     <div className={s.header}>
