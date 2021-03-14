@@ -4,9 +4,8 @@ import ExhibitionItem from "../ExhibitionItem/ExhibitionItem";
 const ExhibitionItemList = ({itemsList, handleOpenPhotoSwipe}) => {
     let list = itemsList.map(item => {
         return (
-            <div className="col-lg-4">
+            <div key={item.photo.large} className="col-lg-4">
                 <ExhibitionItem
-                    key={item.photo.large}
                     title={item.title}
                     imgPhotoLrg={item.photo.large}
                     imgPhotoTmb={item.photo.thumb}
