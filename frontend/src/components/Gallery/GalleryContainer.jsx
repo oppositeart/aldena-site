@@ -1,7 +1,6 @@
 import React, {useEffect, useRef, useState} from "react";
 import Carousel from "./Carousel/Carousel";
 import s from "./Carousel/Carousel.module.scss";
-import PhotoSwipe from 'react-photoswipe-2';
 import 'react-photoswipe-2/lib/photoswipe.css';
 import {connect} from 'react-redux';
 import photoSwipeActionCreators from '../../store/actionCreators/photoSwipeActionCreators';
@@ -9,10 +8,6 @@ import photoSwipeActionCreators from '../../store/actionCreators/photoSwipeActio
 const sliderImgInitialWidth = 635;
 const sliderImgInitialHeight = 635;
 const maxImageWidth = 415;
-
-const options = {
-    shareEl: false
-}
 
 const GalleryContainer = ({imagesArr, openPhotoSwipe, setPhotoSwipeItems}) => {
     const sliderRef = useRef(null);
