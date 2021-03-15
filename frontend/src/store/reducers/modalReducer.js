@@ -4,14 +4,16 @@ import MODAL_ACTIONS from "../actions/modalActions";
 const initialState = {
     isOpen: false,
     stage: 0,
-    header: 'Оформление заявки'
+    header: 'Оформление заявки',
+    extraField: {}
 }
 
 const openModal = (state, action) => {
     return {
         ...state,
         isOpen: true,
-        header: action.header ? action.header : initialState.header
+        header: action.header ? action.header : initialState.header,
+        extraField: action.extraField ? {...state.extraField, ...action.extraField} : initialState.extraField
     }
 }
 const closeModal = (state) => {

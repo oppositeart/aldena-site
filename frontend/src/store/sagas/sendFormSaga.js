@@ -8,7 +8,7 @@ function* workerSendForm(action) {
     let isSuccess = false;
 
     try {
-        const response = yield call(contactAPI.sendData, action.payload.name, action.payload.phone);
+        const response = yield call(contactAPI.sendData, action.payload.name, action.payload.phone, action.payload.square, action.payload.message);
         if (response.data && response.data.info && response.data.info === "success") {
             isSuccess = true;
         }

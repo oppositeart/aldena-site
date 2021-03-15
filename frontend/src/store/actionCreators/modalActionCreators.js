@@ -1,8 +1,9 @@
 import MODAL_ACTIONS from "../actions/modalActions";
 
-const openModal = (header) => ({
+const openModal = (header, extraField) => ({
     type: MODAL_ACTIONS.OPEN_MODAL,
-    header
+    header,
+    extraField
 })
 const closeModal = () => ({
     type: MODAL_ACTIONS.CLOSE_MODAL

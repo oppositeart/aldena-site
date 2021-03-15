@@ -3,13 +3,16 @@ import modalActionCreators from "../../store/actionCreators/modalActionCreators"
 import {connect} from "react-redux";
 
 const mapDispatchToProps = dispatch => ({
-    openModal: () => dispatch(modalActionCreators.openModal())
+    openModal: (header, extraField) => dispatch(modalActionCreators.openModal(header, extraField))
 });
 
 export const withModal = (Component) => {
     const componentWithModal = (props) => {
-        const {openModal, children, ...passThroughProps } = props;
-        return <Component onClick={openModal} {...passThroughProps}>{children}</Component>
+        const {extraField, openModal, children, ...passThroughProps } = props;
+        const handleClick = () => {
+            openModal(null, extraField);
+        }
+        return <Component onClick={handleClick} {...passThroughProps}>{children}</Component>
     }
     const componentWithModalState = connect(null, mapDispatchToProps)(componentWithModal);
     return componentWithModalState;

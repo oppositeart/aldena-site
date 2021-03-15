@@ -63,7 +63,7 @@ const ExhibitionItem = ({title,imgPhotoLrg, imgPhotoTmb, imgSizeLrg, imgSizeTmb,
                 <button className={s.btnSizes} onClick={btnSizeClickHandler}>
                     {btnSizeState ? "Размеры" : "Фото"}
                 </button>
-                <BtnOpenModal className={s.btnOrder}>Заказать</BtnOpenModal>
+                <BtnOpenModal className={s.btnOrder} extraField={{message: title}}>Заказать</BtnOpenModal>
             </div>
         </div>
     );

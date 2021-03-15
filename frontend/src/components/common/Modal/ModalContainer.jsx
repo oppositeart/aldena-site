@@ -5,7 +5,7 @@ import modalActionCreators from "../../../store/actionCreators/modalActionCreato
 import formActionCreators from '../../../store/actionCreators/formActionCreators';
 
 const ModalContainer = (props) => {
-    const {closeModal, afterCloseAnimModal, sendForm, ...passThroughProps} = props;
+    const {extraField, closeModal, afterCloseAnimModal, sendForm, ...passThroughProps} = props;
     const handleClose = (e) => {
         // Prevent multiply event triggering cause bubbling
         if (e.currentTarget === e.target) {
@@ -19,7 +19,7 @@ const ModalContainer = (props) => {
         }
     }
     const handleSendForm = (values) => {
-        sendForm(values, [
+        sendForm({...values, ...extraField}, [
             {action: modalActionCreators.nextModalStage}
         ]);
     }
@@ -33,6 +33,7 @@ const mapStateToProps = state => ({
     isOpen: state.modalReducer.isOpen,
     stage: state.modalReducer.stage,
     header: state.modalReducer.header,
+    extraField: state.modalReducer.extraField,
     isSuccess: state.formReducer.isSuccess,
     isPending: state.formReducer.isPending
 })
