@@ -52,7 +52,7 @@ const resolveModule = (resolveFn, filePath) => {
 module.exports = {
   dotenv: resolveApp('.env'),
   appPath: resolveApp('.'),
-  appBuild: resolveApp('../public/build'),
+  appBuild: resolveApp('../public_html/build'),
   appPublic: resolveApp('public/build'),
   appHtmlTemplate: resolveApp('src/index.html'),
   appHtml: resolveApp('../resources/views/index.html'),
