@@ -1,0 +1,13 @@
+@use 'Assets/scss/templateColors' as colors;
+
+$clr-blue: colors.$blue-5;
+
+.link {
+    color: $clr-blue;
+    text-decoration: none;
+
+    &:hover, &:focus {
+        color: scale_color($clr-blue, $saturation: +10%, $lightness: -25%);
+        text-decoration: underline;
+    }
+}

@@ -2,11 +2,9 @@ import React from "react";
 import SectionHeader from "../SectionHeader/SectionHeader";
 import GalleryContainer from "../Gallery/GalleryContainer";
 import CallToAction from '../common/CallToAction/CallToAction';
+import PortfolioHeaderDescription from './ProtfolioHeaderDescription';
 
 const headerTitle = "Наши работы";
-const headerDescription = "Благодаря подбору качественных материалов, интересных цветовых решений, " +
-    "оригинальных форм и отделок, а также качественной работе мастеров. " +
-    "Кухни компании «Альдена» наилучшим образом дополнят индивидуальность вашего дома.";
 
 const Portfolio = () => {
     return (
@@ -14,7 +12,12 @@ const Portfolio = () => {
             <div className="container">
                 <div className="row">
                     <div className="col-lg-10 offset-lg-1">
-                        <SectionHeader title={headerTitle} description={headerDescription} />
+                        <SectionHeader
+                            title={headerTitle}
+                            description={
+                                <PortfolioHeaderDescription />
+                            }
+                        />
                     </div>
                 </div>
             </div>

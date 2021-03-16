@@ -39,7 +39,7 @@ const Modal = (props) => {
                 closeModal();
             }
         }
-    }, [isOpen]);
+    }, [isOpen, prevProps]);
 
     return (
         // Added onAnimationEnd event handler when window start to closing to prevent changes of window stage before it completely disappear
